@@ -28,7 +28,6 @@ module Language.Elm.Pretty
 
 import qualified Bound
 import qualified Bound.Var as Bound
-import Data.Foldable
 import Data.HashMap.Lazy (HashMap)
 import qualified Data.HashMap.Lazy as HashMap
 import Data.HashSet (HashSet)

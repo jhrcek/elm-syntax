@@ -1,6 +1,4 @@
 {-# language DeriveAnyClass #-}
-{-# language DeriveFoldable #-}
-{-# language DeriveFunctor #-}
 {-# language DeriveGeneric #-}
 {-# language DeriveTraversable #-}
 {-# language OverloadedStrings #-}
@@ -52,35 +50,35 @@ instance Monad Expression where
 
       Global g ->
         Global g
-  
+
       App g x ->
         App (g >>= f) (x >>= f)
 
       Let e s ->
         Let (e >>= f) (s >>>= f)
 
-      Lam e -> 
+      Lam e ->
         Lam (e >>>= f)
 
       Record fields ->
         Record (map (fmap (>>= f)) fields)
-  
+
       Proj fieldName ->
         Proj fieldName
 
       Case e patterns ->
         Case (e >>= f) (map (fmap (>>>= f)) patterns)
-  
-      List es -> 
+
+      List es ->
         List (map (>>= f) es)
 
       String text ->
         String text
 
-      Int integer -> 
+      Int integer ->
         Int integer
 
-      Float double -> 
+      Float double ->
         Float double
 
 

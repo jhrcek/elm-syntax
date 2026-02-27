@@ -1,5 +1,3 @@
-{-# language DeriveFoldable #-}
-{-# language DeriveFunctor #-}
 {-# language DeriveTraversable #-}
 {-# language OverloadedStrings #-}
 module Language.Elm.Pattern where
