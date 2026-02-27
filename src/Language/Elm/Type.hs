@@ -6,6 +6,7 @@ module Language.Elm.Type where
 import Control.Monad
 import Data.Bifunctor
 import Data.Eq.Deriving (deriveEq1)
+import Data.Foldable
 import Data.Ord.Deriving (deriveOrd1)
 import Data.String
 import Text.Show.Deriving (deriveShow1)
